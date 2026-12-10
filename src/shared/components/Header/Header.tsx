@@ -56,7 +56,7 @@ export function Header({ onHelpClick, onHomeClick, muted, onToggleMute, showTest
                                 className="header-action-image"
                             />
                         </span>
-                        <span>{muted ? "Som off" : "Som"}</span>
+                        <span>Som</span>
                     </button>
                 )}
 
