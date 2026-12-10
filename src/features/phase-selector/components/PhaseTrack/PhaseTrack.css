@@ -50,7 +50,7 @@
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .phase-bubble.unlocked {
@@ -64,6 +64,13 @@
 
 .phase-bubble.unlocked:hover {
     transform: scale(1.08);
+}
+
+.phase-bubble.selected {
+    background: black;
+    color: white;
+    transform: scale(1.08);
+    outline: 3px solid var(--button-bg);
 }
 
 .phase-bubble.select, .phase-bubble:focus-visible {
