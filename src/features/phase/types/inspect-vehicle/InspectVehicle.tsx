@@ -9,7 +9,7 @@ import { BooleanPicker } from "./components/BooleanPicker/BooleanPicker";
 import "./InspectVehicle.css";
 
 export function InspectVehicle({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [choice, setChoice] = useState<boolean | null>(null);
 
@@ -37,7 +37,6 @@ export function InspectVehicle({
             return;
         }
 
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -57,6 +56,7 @@ export function InspectVehicle({
                     value={choice}
                     submitLabel={locked ? continueLabel : content.diagnoseLabel}
                     disabled={locked}
+                    hideContinue={hideContinue}
                     onChange={handleChange}
                     onSubmit={handleSubmit}
                 />

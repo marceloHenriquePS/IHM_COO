@@ -5,12 +5,13 @@ interface OptionPickerProps {
     value: number | null;
     submitLabel: string;
     disabled?: boolean;
+    hideContinue?: boolean
     onChange: (index: number) => void;
     onSubmit: () => void;
 }
 
 export function OptionPicker({
-    count, value, submitLabel, disabled, onChange, onSubmit,
+    count, value, submitLabel, disabled, hideContinue, onChange, onSubmit,
 }: OptionPickerProps) {
     return (
         <div className="option-picker">
@@ -30,9 +31,12 @@ export function OptionPicker({
                 ))}
             </fieldset>
 
-            <button type="button" className="option-picker-submit" onClick={onSubmit}>
-                {submitLabel}
-            </button>
+
+            {!(disabled && hideContinue) && (
+                <button type="button" className="option-picker-submit" onClick={onSubmit}>
+                    {submitLabel}
+                </button>
+            )}
         </div>
     );
 }

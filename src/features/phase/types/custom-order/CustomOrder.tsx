@@ -108,7 +108,6 @@ export function CustomOrder({ step, stepIndex, locked, continueLabel, onComplete
         }
 
         setWrong(false);
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 

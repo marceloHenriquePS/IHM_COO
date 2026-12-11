@@ -7,7 +7,7 @@ import { OptionPicker } from "./components/OptionPicker/OptionPicker";
 import "./DiagnoseCause.css";
 
 export function DiagnoseCause({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [choice, setChoice] = useState<number | null>(null);
 
@@ -35,7 +35,6 @@ export function DiagnoseCause({
             return;
         }
 
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -53,6 +52,7 @@ export function DiagnoseCause({
                     value={choice}
                     submitLabel={locked ? continueLabel : content.submitLabel}
                     disabled={locked}
+                    hideContinue={hideContinue}
                     onChange={handleChange}
                     onSubmit={handleSubmit}
                 />

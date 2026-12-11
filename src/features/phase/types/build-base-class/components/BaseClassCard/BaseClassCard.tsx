@@ -14,11 +14,12 @@ interface BaseClassCardProps {
     wrongRows?: number[];
     locked?: boolean;
     submitLabel: string;
+    hideContinue?: boolean
     onChange: (index: number, field: "attribute" | "type", value: string | null) => void;
     onSubmit: () => void;
 }
 
-export function BaseClassCard({ title, attributeTitle, typeTitle, rows, wrongRows = [], locked, submitLabel, onChange, onSubmit }: BaseClassCardProps) {
+export function BaseClassCard({ title, attributeTitle, typeTitle, rows, wrongRows = [], locked, submitLabel, hideContinue, onChange, onSubmit }: BaseClassCardProps) {
     return (
         <section className="base-class-card">
             <header className="base-class-card-header">
@@ -56,9 +57,11 @@ export function BaseClassCard({ title, attributeTitle, typeTitle, rows, wrongRow
             </div>
 
             <div className="base-class-card-footer">
-                <button type="button" className="base-class-card-submit" onClick={onSubmit}>
-                    {submitLabel}
-                </button>
+                {!(locked && hideContinue) && (
+                    <button type="button" className="base-class-card-submit" onClick={onSubmit}>
+                        {submitLabel}
+                    </button>
+                )}
             </div>
         </section>
     );

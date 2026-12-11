@@ -11,7 +11,7 @@ import "./ChooseAnimal.css";
 const NEXT_REQUEST_MS = 2500;
 
 export function ChooseAnimal({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [requestIndex, setRequestIndex] = useState(0);
     const [chosen, setChosen] = useState<string | null>(null);
@@ -69,7 +69,6 @@ export function ChooseAnimal({
         setReply(request.reply);
 
         if (isLast) {
-            showFeedback({ type: "success", text: messages.success });
             onComplete();
             return;
         }
@@ -101,9 +100,11 @@ export function ChooseAnimal({
                     onClear={handleClear}
                 />
 
-                <button type="button" className="choose-animal-submit" onClick={handleSubmit}>
-                    {locked ? continueLabel : content.submitLabel}
-                </button>
+                {!(locked && hideContinue) && (
+                    <button type="button" className="choose-animal-submit" onClick={locked ? onContinue : handleSubmit}>
+                        {locked ? continueLabel : content.submitLabel}
+                    </button>
+                )}
             </div>
 
             <ResourceCenter icon={ICONS.box} className="animals-center">

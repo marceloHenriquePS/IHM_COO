@@ -79,7 +79,6 @@ export function OrderMethods({ step, locked, continueLabel, onComplete, onContin
                 return;
             }
             setPhase("served");
-            showFeedback({ type: "success", text: messages.success });
             onComplete();
         }
     }

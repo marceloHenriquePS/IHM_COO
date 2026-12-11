@@ -10,7 +10,7 @@ import { MethodList } from "../../components/MethodList/MethodList";
 const STEP_DELAY_MS = 1200;
 
 export function SequenceMethods({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [queue, setQueue] = useState<string[]>([]);
     const [status, setStatus] = useState<string | null>(null);
@@ -63,7 +63,6 @@ export function SequenceMethods({
         if (index === queue.length - 1) {
             timer.current = setTimeout(() => {
                 setRunning(false);
-                showFeedback({ type: "success", text: content.messages.success });
                 onComplete();
             }, STEP_DELAY_MS);
             return;
@@ -127,7 +126,7 @@ export function SequenceMethods({
                     disabled={running}
                     onClick={handleExecute}
                 >
-                    {locked ? continueLabel : content.runLabel}
+                    {content.runLabel}
                 </button>
             </div>
 

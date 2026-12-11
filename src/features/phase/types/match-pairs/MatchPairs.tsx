@@ -6,7 +6,7 @@ import { ClassCardView } from "./components/ClassCardView/ClassCardView";
 import { HotelRulesModal } from "./components/ClassRulesModal/ClassRulesModal";
 import "./MatchPairs.css";
 
-export function MatchPairs({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function MatchPairs({ step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [links, setLinks] = useState<Record<string, string>>({});
     const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
     const [showRules, setShowRules] = useState(false);
@@ -70,7 +70,6 @@ export function MatchPairs({ step, locked, continueLabel, onComplete, onContinue
             return;
         }
 
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -99,9 +98,11 @@ export function MatchPairs({ step, locked, continueLabel, onComplete, onContinue
                         <button type="button" onClick={() => setShowRules(true)}>
                             {content.rulesLabel}
                         </button>
-                        <button type="button" onClick={handleValidate}>
-                            {locked ? continueLabel : content.validateLabel}
-                        </button>
+                        {!(locked && hideContinue) && (
+                            <button type="button" onClick={locked ? onContinue : handleValidate}>
+                                {locked ? continueLabel : content.validateLabel}
+                            </button>
+                        )}
                     </div>
                 </div>
             </ResourceCenter>
@@ -114,7 +115,7 @@ export function MatchPairs({ step, locked, continueLabel, onComplete, onContinue
                 jobs={content.rules.jobs}
                 jobLabel={content.jobLabel ?? "Trabalho"}
                 onClose={() => setShowRules(false)}
-            />        
+            />
         </div>
     );
 }

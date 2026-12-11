@@ -11,7 +11,7 @@ import { SoundBar } from "./components/SoundBar/SoundBar";
 import "./MatchSounds.css";
 import { OptionBar } from "./components/OptionBar/OptionBar";
 
-export function MatchSounds({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function MatchSounds({ step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [values, setValues] = useState<Record<string, string | null>>(() =>
         step.type === "match-sounds"
             ? Object.fromEntries(step.content.animals.map((a) => [a.id, null]))
@@ -74,7 +74,6 @@ export function MatchSounds({ step, locked, continueLabel, onComplete, onContinu
 
         setWrongIds([]);
         player.stop();
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -105,9 +104,11 @@ export function MatchSounds({ step, locked, continueLabel, onComplete, onContinu
                     )}
 
                     <div className="sounds-center-buttons">
-                        <button type="button" onClick={handleValidate}>
-                            {locked ? continueLabel : content.validateLabel}
-                        </button>
+                        {!(locked && hideContinue) && (
+                            <button type="button" onClick={locked ? onContinue : handleValidate}>
+                                {locked ? continueLabel : content.validateLabel}
+                            </button>
+                        )}
                     </div>
                 </div>
             </ResourceCenter>

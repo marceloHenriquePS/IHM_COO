@@ -7,7 +7,7 @@ import { BaseClassResources } from "./components/BaseClassResources/BaseClassRes
 import "./BuildBaseClass.css";
 
 export function BuildBaseClass({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [rows, setRows] = useState<BaseClassRow[]>(() =>
         step.type === "build-base-class"
@@ -60,7 +60,6 @@ export function BuildBaseClass({
         }
 
         setWrongRows([]);
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -75,6 +74,7 @@ export function BuildBaseClass({
                 locked={locked}
                 onChange={handleChange}
                 submitLabel={locked ? continueLabel : content.submitLabel}
+                hideContinue={hideContinue}
                 onSubmit={handleSubmit}
             />
 

@@ -78,7 +78,6 @@ export function FindRepetitions({
             return;
         }
 
-        showFeedback({ type: "success", text: messages.success });
         onComplete();
     }
 

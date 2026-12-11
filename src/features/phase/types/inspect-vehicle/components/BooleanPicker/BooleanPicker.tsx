@@ -4,11 +4,12 @@ interface BooleanPickerProps {
     value: boolean | null;
     submitLabel: string;
     disabled?: boolean;
+    hideContinue?: boolean;
     onChange: (value: boolean) => void;
     onSubmit: () => void;
 }
 
-export function BooleanPicker({ value, submitLabel, disabled, onChange, onSubmit }: BooleanPickerProps) {
+export function BooleanPicker({ value, submitLabel, disabled, hideContinue, onChange, onSubmit }: BooleanPickerProps) {
     return (
         <div className="boolean-picker">
             <span className="boolean-picker-call">retornar: </span>
@@ -37,9 +38,15 @@ export function BooleanPicker({ value, submitLabel, disabled, onChange, onSubmit
                 </label>
             </fieldset>
 
-            <button type="button" className="boolean-picker-submit" onClick={onSubmit}>
-                {submitLabel}
-            </button>
+            {!(disabled && hideContinue) && (
+                <button
+                    type="button"
+                    className="boolean-picker-submit"
+                    onClick={onSubmit}
+                >
+                    {submitLabel}
+                </button>
+            )}
         </div>
     );
 }

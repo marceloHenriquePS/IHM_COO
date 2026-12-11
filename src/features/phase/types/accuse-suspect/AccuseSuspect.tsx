@@ -8,7 +8,7 @@ import { SuspectCard } from "./components/SuspectCard/SuspectCard";
 import "./AccuseSuspect.css";
 
 export function AccuseSuspect({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -39,7 +39,6 @@ export function AccuseSuspect({
             return;
         }
 
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -65,9 +64,15 @@ export function AccuseSuspect({
 
             <ResourceCenter icon={ICONS.box} className="accuse-center">
                 <div className="accuse-actions">
-                    <button type="button" className="accuse-submit" onClick={handleSubmit}>
-                        {locked ? continueLabel : content.submitLabel}
-                    </button>
+                    {!(locked && hideContinue) && (
+                        <button
+                            type="button"
+                            className="accuse-submit"
+                            onClick={locked ? onContinue : handleSubmit}
+                        >
+                            {locked ? continueLabel : content.submitLabel}
+                        </button>
+                    )}
                 </div>
             </ResourceCenter>
         </div>

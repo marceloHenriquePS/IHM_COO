@@ -8,6 +8,7 @@ interface AlterPanelProps {
     attributeId: string;
     newValue: string;
     disabled?: boolean;
+    hideContinue?: boolean
     onAttributeChange: (id: string) => void;
     onValueChange: (value: string) => void;
     onSubmit: () => void;
@@ -15,7 +16,7 @@ interface AlterPanelProps {
 
 export function AlterPanel({
     attributes, selectLabel, valueLabel, submitLabel,
-    attributeId, newValue, disabled,
+    attributeId, newValue, disabled, hideContinue,
     onAttributeChange, onValueChange, onSubmit,
 }: AlterPanelProps) {
     return (
@@ -44,9 +45,11 @@ export function AlterPanel({
                 />
             </label>
 
-            <button type="button" className="alter-panel-submit" onClick={onSubmit}>
-                {submitLabel}
-            </button>
+            {!(disabled && hideContinue) && (
+                <button type="button" className="alter-panel-submit" onClick={onSubmit}>
+                    {submitLabel}
+                </button>
+            )}
         </div>
     );
 }

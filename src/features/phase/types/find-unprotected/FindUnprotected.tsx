@@ -9,7 +9,7 @@ import "./FindUnprotected.css";
 import { AccessColumn } from "./components/AccessColumn/AccessColumn";
 
 export function FindUnprotected({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [values, setValues] = useState<Record<string, string>>(() =>
         step.type === "find-unprotected"
@@ -88,7 +88,6 @@ export function FindUnprotected({
             );
 
             if (allProtected) {
-                showFeedback({ type: "success", text: content.messages.success });
                 onComplete();
             } else {
                 showFeedback({ type: "warning", text: content.messages.notAllProtected ?? content.messages.blocked });
@@ -97,7 +96,6 @@ export function FindUnprotected({
         }
 
         setValues((prev) => ({ ...prev, [attr.id]: text }));
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -135,6 +133,7 @@ export function FindUnprotected({
                     attributeId={attributeId}
                     newValue={newValue}
                     disabled={locked}
+                    hideContinue={hideContinue}
                     onAttributeChange={handleAttributeChange}
                     onValueChange={handleValueChange}
                     onSubmit={handleSubmit}

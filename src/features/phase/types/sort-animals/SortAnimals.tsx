@@ -8,7 +8,7 @@ import "./SortAnimals.css";
 
 const POOL = "pool";
 
-export function SortAnimals({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function SortAnimals({ step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [places, setPlaces] = useState<Record<string, string>>(() =>
         step.type === "sort-animals"
             ? Object.fromEntries(step.content.animals.map((a) => [a.id, a.start ?? POOL]))
@@ -58,7 +58,6 @@ export function SortAnimals({ step, locked, continueLabel, onComplete, onContinu
         }
 
         setWrongIds([]);
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -90,9 +89,11 @@ export function SortAnimals({ step, locked, continueLabel, onComplete, onContinu
                 </div>
             </ResourceCenter>
 
-            <button type="button" className="sort-animals-submit" onClick={handleSubmit}>
-                {locked ? continueLabel : content.submitLabel}
-            </button>
+            {!(locked && hideContinue) && (
+                <button type="button" className="sort-animals-submit" onClick={locked ? onContinue : handleSubmit}>
+                    {locked ? continueLabel : content.submitLabel}
+                </button>
+            )}
         </div>
     );
 }
