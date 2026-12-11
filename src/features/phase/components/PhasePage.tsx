@@ -6,7 +6,6 @@ import { useProgress } from "@/shared/hooks/useProgress";
 import { STEP_TYPES } from "../stepType";
 import { useFeedback } from "../hooks/useFeedback";
 import { PhaseHeader } from "./PhaseHeader/PhaseHeader";
-import { FeedbackMessage } from "./FeedbackMessage/FeedbackMessage";
 import type { Phase } from "@/shared/data/modules";
 import "./PhasePage.css";
 
@@ -46,7 +45,7 @@ function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
     const navigate = useNavigate();
     const [done, setDone] = useState(false);
     const [, setSearchParams] = useSearchParams();
-    const { feedback, showFeedback, clearFeedback } = useFeedback();
+    const { showFeedback, clearFeedback } = useFeedback();
     const { completePhase } = useProgress();
 
     const step = phase.steps[stepIndex];
@@ -66,7 +65,6 @@ function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
         <main className="phase-page">
             <div className="phase-intro">
                 <PhaseHeader heading={phase.title} instructions={step.instructions} />
-                <FeedbackMessage feedback={feedback} />
             </div>
 
             <Suspense fallback={<div>Carregando desafio...</div>}>

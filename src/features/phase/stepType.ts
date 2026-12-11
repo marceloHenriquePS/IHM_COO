@@ -1,6 +1,6 @@
 import { lazy, type ComponentType } from "react";
 import type { Step, StepType } from "@/shared/data/modules";
-import type { Feedback } from "./components/FeedbackMessage/FeedbackMessage";
+import type { Feedback } from "./components/Toast/toastType";
 
 export interface StepScreenProps {
     step: Step;

@@ -1,28 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Feedback } from "../components/FeedbackMessage/FeedbackMessage";
-
-const DURATIONS: Record<Feedback["type"], number> = {
-    warning: 3500,
-    error: 4500,
-    success: 6000,
-};
+import { useCallback, useEffect } from "react";
+import { type Feedback } from "../components/Toast/toastType";
+import { useToast } from "./useToast";
 
 export function useFeedback() {
-    const [feedback, setFeedback] = useState<Feedback | null>(null);
-    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const { notify, clear } = useToast();
 
-    const clearFeedback = useCallback(() => {
-        clearTimeout(timer.current);
-        setFeedback(null);
-    }, []);
+    const showFeedback = useCallback(
+        (next: Feedback) => notify(next.type, next.text),
+        [notify]
+    );
 
-    const showFeedback = useCallback((next: Feedback) => {
-        clearTimeout(timer.current);
-        setFeedback({ ...next });
-        timer.current = setTimeout(() => setFeedback(null), DURATIONS[next.type]);
-    }, []);
+    const clearFeedback = useCallback(() => clear(), [clear]);
 
-    useEffect(() => () => clearTimeout(timer.current), []);
+    useEffect(() => () => clear(), [clear]);
 
-    return { feedback, showFeedback, clearFeedback };
+    return { showFeedback, clearFeedback };
 }
