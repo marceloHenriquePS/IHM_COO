@@ -18,24 +18,24 @@ export interface BackgroundMilestone {
     moduleId: number;
     phaseId: number;
     image: string;
+    notify: boolean
     completed?: boolean;
-
 }
 
 export const BACKGROUNDS: BackgroundMilestone[] = [
-    { moduleId: 1, phaseId: 1, image: bg01 },
-    { moduleId: 1, phaseId: 2, image: bg02 },
-    { moduleId: 1, phaseId: 4, image: bg03 },
-    { moduleId: 2, phaseId: 1, image: bg04 },
-    { moduleId: 2, phaseId: 4, image: bg05 },
-    { moduleId: 3, phaseId: 1, image: bg06 },
-    { moduleId: 3, phaseId: 2, image: bg07 },
-    { moduleId: 3, phaseId: 4, image: bg08 },
-    { moduleId: 4, phaseId: 1, image: bg09 },
-    { moduleId: 4, phaseId: 4, image: bg10 },
-    { moduleId: 5, phaseId: 1, image: bg11 },
-    { moduleId: 5, phaseId: 3, image: bg12 },
-    { moduleId: 5, phaseId: 5, image: bg13, completed: true },
+    { moduleId: 1, phaseId: 1, image: bg01, notify: true },
+    { moduleId: 1, phaseId: 2, image: bg02, notify: true },
+    { moduleId: 1, phaseId: 4, image: bg03, notify: true},
+    { moduleId: 2, phaseId: 1, image: bg04, notify: true},
+    { moduleId: 2, phaseId: 4, image: bg05, notify: true},
+    { moduleId: 3, phaseId: 1, image: bg06, notify: true},
+    { moduleId: 3, phaseId: 2, image: bg07, notify: true},
+    { moduleId: 3, phaseId: 4, image: bg08, notify: true},
+    { moduleId: 4, phaseId: 1, image: bg09, notify: true},
+    { moduleId: 4, phaseId: 4, image: bg10, notify: true},
+    { moduleId: 5, phaseId: 1, image: bg11, notify: true},
+    { moduleId: 5, phaseId: 3, image: bg12, notify: true},
+    { moduleId: 5, phaseId: 5, image: bg13, notify: true, completed: true },
 ];
 
 export function getBackground(progress: { moduleId: number; phaseId: number; completed?: boolean }): string {

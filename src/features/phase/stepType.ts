@@ -10,6 +10,7 @@ export interface StepScreenProps {
     onComplete: () => void;
     onContinue: () => void;
     showFeedback: (f: Feedback) => void;
+    showCityMessage?: boolean;
     clearFeedback: () => void;
 }
 
