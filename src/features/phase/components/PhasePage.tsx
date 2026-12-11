@@ -102,7 +102,8 @@ function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
                     step={step}
                     stepIndex={stepIndex}
                     locked={done}
-                    continueLabel={isLast ? "Confirmar" : "Avançar"}
+                    hideContinue={isLast}
+                    continueLabel="Avançar"
                     onComplete={handleComplete}
                     onContinue={handleContinue}
                     showFeedback={showFeedback}

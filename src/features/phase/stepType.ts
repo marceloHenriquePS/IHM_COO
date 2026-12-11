@@ -6,6 +6,7 @@ export interface StepScreenProps {
     step: Step;
     stepIndex: number;
     locked: boolean;
+    hideContinue?: boolean;
     continueLabel: string;
     onComplete: () => void;
     onContinue: () => void;
