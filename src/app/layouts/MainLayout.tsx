@@ -10,8 +10,7 @@ export function MainLayout() {
     const navigate = useNavigate();
 
     const [helpOpen, setHelpOpen] = useState(false);
-    const { muted, toggleMute } = useMusic();
-
+    const { muted, volume, setVolume, toggleMute } = useMusic();
 
     const match = useMatch("/modules/:moduleId/phases/:phaseId");
     const [params] = useSearchParams();
@@ -36,6 +35,8 @@ export function MainLayout() {
                 onHomeClick={() => navigate("/home")}
                 onHelpClick={() => setHelpOpen(true)}
                 muted={muted}
+                volume={volume}
+                onVolumeChange={setVolume}
                 onToggleMute={toggleMute}
             />
 

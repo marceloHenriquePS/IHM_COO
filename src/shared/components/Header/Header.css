@@ -92,3 +92,43 @@
 .test-mode-inactive .header-action-icon {
     background: #eb394b;
 }
+
+.header-sound {
+    position: relative;
+}
+
+.header-volume {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 100;
+    width: 200px;
+    padding: 14px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0003;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 8px;
+    align-items: center;
+}
+
+.header-volume label {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: system-ui;
+}
+
+.header-volume span {
+    font-size: 18px;
+    font-weight: 600;
+    font-family: system-ui;
+
+}
+
+.header-volume input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #ffc400;
+    cursor: pointer;
+}
