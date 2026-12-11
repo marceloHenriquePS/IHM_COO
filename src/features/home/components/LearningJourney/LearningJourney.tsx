@@ -1,22 +1,13 @@
 import "./LearningJourney.css";
-import { MODULES, positionOf } from "@/shared/data/modules";
+import { MODULES } from "@/shared/data/modules";
 import { ModuleCard } from "../ModuleCard/ModuleCard";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { useNavigate } from "react-router-dom";
+import { JourneyProgress } from "@/shared/components/JourneyProgress/JourneyProgress";
 
 export function LearningJourney() {
-  const { progress, isModuleUnlocked } = useProgress();
+  const { isModuleUnlocked } = useProgress();
   const navigate = useNavigate();
-
-  const TOTAL_PHASES = 25;
-  const currentPosition = positionOf(progress.moduleId, progress.phaseId);
-  const completedPhases = currentPosition - 1;
-
-  const progressPercentage = progress.completed
-    ? 100
-    : Math.min(100, (completedPhases / TOTAL_PHASES) * 100);
-
-  const percent = Math.round(progressPercentage);
 
   return (
     <section className="learning-journey" >
@@ -31,23 +22,8 @@ export function LearningJourney() {
         ))}
       </div>
 
-      <div className="journey-progress">
-        <div
-          className="journey-progress-track"
-          role="progressbar"
-          aria-label="Evolução da cidade"
-          aria-valuenow={percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div
-            className="journey-progress-fill"
-            style={{ width: `${progressPercentage}%` }}
-          />
-        </div>
+      <JourneyProgress />
 
-        <span className="journey-progress-label">{percent}%</span>
-      </div>
     </section>
   );
 }
