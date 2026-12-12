@@ -1,18 +1,33 @@
 .learning-journey {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px 40px;
+    position: absolute;
+    z-index: 5;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 32px);
+    display: flex;
+    flex-direction: column;
+    padding: 3px 18px;
     box-sizing: border-box;
-}
-
-.learning-journey h2 {
-    text-align: center;
-    font-size: 18px;
-    margin: 0 0 24px;
+    background: rgba(82, 84, 85, 0.712);
+    backdrop-filter: blur(2px);
+    border-radius: 8px;
 }
 
 .learning-journey-track {
     position: relative;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 8px;
+}
+
+.learning-journey-track::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 64px;
+    right: 64px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.25);
 }

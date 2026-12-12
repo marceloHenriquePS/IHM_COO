@@ -3,15 +3,14 @@ import { MODULES } from "@/shared/data/modules";
 import { ModuleCard } from "../ModuleCard/ModuleCard";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { useNavigate } from "react-router-dom";
+import { JourneyProgress } from "@/shared/components/JourneyProgress/JourneyProgress";
 
 export function LearningJourney() {
-  const {isModuleUnlocked} = useProgress();
+  const { isModuleUnlocked } = useProgress();
   const navigate = useNavigate();
 
   return (
-    <section className="learning-journey">
-      <h2>SUA JORNADA DE APRENDIZADO</h2>
-
+    <section className="learning-journey" >
       <div className="learning-journey-track">
         {MODULES.map((module) => (
           <ModuleCard
@@ -22,6 +21,9 @@ export function LearningJourney() {
           />
         ))}
       </div>
+
+      <JourneyProgress />
+
     </section>
   );
 }

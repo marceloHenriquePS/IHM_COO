@@ -14,7 +14,7 @@ const normalize = (text: string) =>
     text.toLowerCase().replace(/r\$/g, "").replace(/\s/g, "");
 
 export function ProductRequests({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [requestIndex, setRequestIndex] = useState(0);
     const [reply, setReply] = useState<string | null>(null);
@@ -39,7 +39,6 @@ export function ProductRequests({
         setReply(request.reply);
 
         if (isLastRequest) {
-            showFeedback({ type: "success", text: messages.success });
             onComplete();
             return;
         }
@@ -115,7 +114,7 @@ export function ProductRequests({
                 />
             </ResourceCenter>
 
-            {locked && (
+            {locked && !hideContinue &&  (
                 <button className="requests-continue" type="button" onClick={onContinue}>
                     {continueLabel}
                 </button>

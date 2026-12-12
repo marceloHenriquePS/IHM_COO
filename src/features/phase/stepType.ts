@@ -1,15 +1,17 @@
 import { lazy, type ComponentType } from "react";
 import type { Step, StepType } from "@/shared/data/modules";
-import type { Feedback } from "./components/FeedbackMessage/FeedbackMessage";
+import type { Feedback } from "./components/Toast/toastType";
 
 export interface StepScreenProps {
     step: Step;
     stepIndex: number;
     locked: boolean;
+    hideContinue?: boolean;
     continueLabel: string;
     onComplete: () => void;
     onContinue: () => void;
     showFeedback: (f: Feedback) => void;
+    showCityMessage?: boolean;
     clearFeedback: () => void;
 }
 

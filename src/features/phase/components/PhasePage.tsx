@@ -1,14 +1,15 @@
 // PhasePage.tsx
 import { Suspense, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { getPhase } from "@/shared/data/modules";
+import { getPhase, positionOf } from "@/shared/data/modules";
 import { useProgress } from "@/shared/hooks/useProgress";
 import { STEP_TYPES } from "../stepType";
 import { useFeedback } from "../hooks/useFeedback";
 import { PhaseHeader } from "./PhaseHeader/PhaseHeader";
-import { FeedbackMessage } from "./FeedbackMessage/FeedbackMessage";
 import type { Phase } from "@/shared/data/modules";
 import "./PhasePage.css";
+import { BACKGROUNDS } from "@/shared/data/backgrounds";
+import { SuccessModal } from "@/shared/components/SuccessModal/SuccessModal";
 
 interface PhaseStepProps {
     moduleId: number;
@@ -44,21 +45,49 @@ export function PhasePage() {
 
 function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
     const navigate = useNavigate();
+
     const [done, setDone] = useState(false);
     const [, setSearchParams] = useSearchParams();
-    const { feedback, showFeedback, clearFeedback } = useFeedback();
-    const { completePhase } = useProgress();
+    const [showCityMessage, setShowCityMessage] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+    const { showFeedback, clearFeedback } = useFeedback();
+    const { testMode, progress, completePhase } = useProgress();
 
     const step = phase.steps[stepIndex];
     const isLast = stepIndex === phase.steps.length - 1;
     const Screen = STEP_TYPES[step.type];
 
-    function handleContinue() {
+    function handleComplete() {
+        setDone(true);
+
         if (isLast) {
+            const currentPosition = positionOf(progress.moduleId, progress.phaseId);
+            const completedPosition = positionOf(moduleId, phase.id);
+
+            const isFirstCompletion =
+                !testMode &&
+                !progress.completed &&
+                currentPosition === completedPosition;
+
+            const cityChanged = BACKGROUNDS.some(
+                (milestone) =>
+                    milestone.moduleId === moduleId &&
+                    milestone.phaseId === phase.id &&
+                    milestone.notify === true
+            );
+
+            setShowCityMessage(isFirstCompletion && cityChanged);
+
             completePhase(moduleId, phase.id);
-            navigate(`/home`);
-            return;
+            setShowSuccessModal(true);
         }
+    }
+
+    function handleContinue() {
+        if (isLast) return
+
+        setDone(false);
         setSearchParams({ step: String(stepIndex + 1) });
     }
 
@@ -66,7 +95,6 @@ function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
         <main className="phase-page">
             <div className="phase-intro">
                 <PhaseHeader heading={phase.title} instructions={step.instructions} />
-                <FeedbackMessage feedback={feedback} />
             </div>
 
             <Suspense fallback={<div>Carregando desafio...</div>}>
@@ -74,13 +102,23 @@ function PhaseStep({ moduleId, phase, stepIndex }: PhaseStepProps) {
                     step={step}
                     stepIndex={stepIndex}
                     locked={done}
-                    continueLabel={isLast ? "Confirmar" : "Avançar"}
-                    onComplete={() => setDone(true)}
+                    hideContinue={isLast}
+                    continueLabel="Avançar"
+                    onComplete={handleComplete}
                     onContinue={handleContinue}
                     showFeedback={showFeedback}
+                    showCityMessage={showCityMessage}
                     clearFeedback={clearFeedback}
                 />
             </Suspense>
+
+            <SuccessModal
+                open={showSuccessModal}
+                message="Muito bem! Você concluiu esta fase."
+                showCityMessage={showCityMessage}
+                onGoHome={() => navigate("/home")}
+                onGoToPhases={() => navigate(`/modules/${moduleId}`)}
+            />
         </main>
     );
 }

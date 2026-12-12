@@ -7,7 +7,7 @@ import { HierarchyTree } from "./components/HierarchyTree/HierarchyTree";
 import { ChipPool } from "./components/ChipPool/ChipPool";
 import "./BuildHierarchy.css";
 
-export function BuildHierarchy({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function BuildHierarchy({ step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [placed, setPlaced] = useState<Record<string, string | null>>(() =>
         step.type === "build-hierarchy"
             ? Object.fromEntries(flatten(step.content.tree).map((n) => [n.id, null]))
@@ -86,7 +86,6 @@ export function BuildHierarchy({ step, locked, continueLabel, onComplete, onCont
         }
 
         setWrongIds([]);
-        showFeedback({ type: "success", text: messages.success });
         onComplete();
     }
 
@@ -101,9 +100,11 @@ export function BuildHierarchy({ step, locked, continueLabel, onComplete, onCont
                 onClear={handleClear}
             />
 
-            <button type="button" className="hierarchy-submit" onClick={handleSubmit}>
-                {locked ? continueLabel : content.submitLabel}
-            </button>
+            {!(locked && hideContinue) && (
+                <button type="button" className="hierarchy-submit" onClick={handleSubmit}>
+                    {locked ? continueLabel : content.submitLabel}
+                </button>
+            )}
 
             <ResourceCenter icon={ICONS.box} className="hierarchy-center">
                 <ChipPool labels={available} emptyText={messages.poolEmpty} locked={locked} />

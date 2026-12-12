@@ -11,7 +11,7 @@ import { FeedRulesModal } from "./components/FeedRulesModal/FeedRulesModal";
 import "./FeedAnimal.css";
 
 export function FeedAnimal({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [values, setValues] = useState<(string | null)[]>(() =>
         step.type === "feed-animal" ? step.content.answer.map(() => null) : []
@@ -61,7 +61,6 @@ export function FeedAnimal({
         }
 
         setWrongIndexes([]);
-        showFeedback({ type: "success", text: content.success });
         onComplete();
     }
 
@@ -83,9 +82,11 @@ export function FeedAnimal({
             />
 
             <div className="feed-animal-buttons">
-                <button type="button" onClick={handleFeed}>
-                    {locked ? continueLabel : LABELS.feed}
-                </button>
+                {!(locked && hideContinue) && (
+                    <button type="button" onClick={locked ? onContinue : handleFeed}>
+                        {locked ? continueLabel : LABELS.feed}
+                    </button>
+                )}
                 <button type="button" onClick={() => setShowRules(true)}>
                     {LABELS.rules}
                 </button>

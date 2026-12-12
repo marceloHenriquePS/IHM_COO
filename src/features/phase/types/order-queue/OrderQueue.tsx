@@ -10,7 +10,7 @@ import { ActionList } from "../../components/ActionList/ActionList";
 
 const PREPARATE_DELAY_MS = 10000;
 
-export function OrderQueue({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function OrderQueue({ step, locked, onComplete, showFeedback, clearFeedback }: StepScreenProps) {
     const [phases, setPhases] = useState<Record<string, OrderTone>>(() => {
         const initialPhases: Record<string, OrderTone> = {};
 
@@ -101,13 +101,7 @@ export function OrderQueue({ step, locked, continueLabel, onComplete, onContinue
 
             const remaining = Object.values(next).filter((p) => p !== "served").length;
             if (remaining === 0) {
-                showFeedback({ type: "success", text: messages.success });
                 onComplete();
-            } else {
-                showFeedback({
-                    type: "success",
-                    text: messages.served.replace("{n}", String(remaining)),
-                });
             }
         }
     }
@@ -145,12 +139,6 @@ export function OrderQueue({ step, locked, continueLabel, onComplete, onContinue
             <ResourceCenter icon={ICONS.box} className="actions-center">
                 <ActionList actions={actions} disabled={locked} onAction={handleAction} />
             </ResourceCenter>
-
-            {locked && (
-                <button className="order-continue" type="button" onClick={onContinue}>
-                    {continueLabel}
-                </button>
-            )}
         </div>
     );
 }

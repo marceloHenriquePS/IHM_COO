@@ -11,7 +11,7 @@ import "./SortConveyor.css";
 const MOVE_MS = 900;
 
 export function SortConveyor({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, hideContinue, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [queue, setQueue] = useState<string[]>(() =>
         step.type === "sort-conveyor" ? step.content.attributes.map((a) => a.id) : []
@@ -40,7 +40,6 @@ export function SortConveyor({
         const wrong = content.attributes.filter((a) => finalPlaced[a.id] !== a.answer).length;
 
         if (wrong === 0) {
-            showFeedback({ type: "success", text: content.messages.success });
             onComplete();
         } else {
             showFeedback({
@@ -134,9 +133,12 @@ export function SortConveyor({
                         <button type="button" className="conveyor-button" onClick={() => setShowRules(true)}>
                             {content.rulesLabel}
                         </button>
-                        <button type="button" className="conveyor-button" disabled={running} onClick={handleRun}>
-                            {locked ? continueLabel : content.runLabel}
-                        </button>
+
+                        {!(locked && hideContinue) && (
+                            <button type="button" className="conveyor-button" disabled={running} onClick={locked ? onContinue : handleRun}>
+                                {locked ? continueLabel : content.runLabel}
+                            </button>
+                        )}
                     </div>
                 </div>
             </ResourceCenter>

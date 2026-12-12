@@ -7,7 +7,7 @@ import { WordBar } from "./components/WordBar/WordBar";
 import "./FillBlanks.css";
 
 export function FillBlanks({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     const [values, setValues] = useState<Record<string, string | null>>(() =>
         step.type === "fill-blanks"
@@ -48,7 +48,6 @@ export function FillBlanks({
         }
 
         setWrongIds([]);
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -64,9 +63,11 @@ export function FillBlanks({
                 onClear={(id) => handleChange(id, null)}
             />
 
-            <button type="button" className="fill-blanks-submit" onClick={handleValidate}>
-                {locked ? continueLabel : content.validateLabel}
-            </button>
+            {!(locked && hideContinue) && (
+                <button type="button" className="fill-blanks-submit" onClick={locked ? onContinue : handleValidate}>
+                    {locked ? continueLabel : content.validateLabel}
+                </button>
+            )}
 
             <ResourceCenter icon={ICONS.box} className="words-center">
                 <WordBar words={content.words} locked={locked} />

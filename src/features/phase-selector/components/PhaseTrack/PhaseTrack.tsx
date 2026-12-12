@@ -26,7 +26,7 @@ export function PhaseTrack({phases, selectedPhaseId, isUnlocked, onSelect}: Phas
                     return (
                         <div key={phase.id} className="phase-track-slot">
                         <div 
-                            className={`phase-bubble ${unlocked ? "unlocked" : "locked"}`} 
+                            className={`phase-bubble ${unlocked ? "unlocked" : "locked"} ${selected ? "selected" : ""}`} 
                             title={phase.title}
                         >
                         <button

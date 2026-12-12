@@ -7,7 +7,8 @@ import music5 from "@/shared/assets/audio/music5.mp3";
 
 const TRACKS = [music1, music2, music3, music4, music5];
 const STORAGE_KEY = "coo-muted";
-const VOLUME = 0.35;
+const VOLUME_STORAGE_KEY = "coo-volume";
+const VOLUME = 0.10;
 const VOLUME_DUCKED = 0.08;
 
 function shuffleTracks<T>(tracks: T[]): T[] {
@@ -21,24 +22,40 @@ function shuffleTracks<T>(tracks: T[]): T[] {
     return shuffled;
 }
 
-function loadMuted(): boolean {
+function loadVolume(): number {
     try {
-        return localStorage.getItem(STORAGE_KEY) === "true";
+        const saved = localStorage.getItem(VOLUME_STORAGE_KEY);
+
+        if (saved !== null) {
+            const value = Number(saved);
+
+            if (Number.isFinite(value)) {
+                return Math.max(0, Math.min(1, value));
+            }
+        }
+
+        return localStorage.getItem(STORAGE_KEY) === "true" ? 0 : VOLUME;
     } catch {
-        return false;
+        return VOLUME;
     }
 }
 
 const tracks = shuffleTracks(TRACKS);
 const listeners = new Set<() => void>();
 
-let muted = loadMuted();
+let volume = loadVolume();
+let previousVolume = volume > 0 ? volume : VOLUME;
+let muted = volume === 0;
+let ducked = false;
 let index = 0;
 let started = false;
 
 const audio = new Audio(tracks[0]);
-audio.volume = VOLUME;
-audio.muted = muted;
+audio.volume = volume;
+
+function updateAudioVolume() {
+    audio.volume = ducked ? Math.min(volume, VOLUME_DUCKED) : volume;
+}
 
 function playTrack(i: number) {
     index = i % tracks.length;
@@ -51,25 +68,40 @@ audio.addEventListener("error", () => playTrack(index + 1));
 
 export function startMusic() {
     if (started) return;
+
     started = true;
     audio.play().catch(() => {
         started = false;
     });
 }
 
-export function setMuted(next: boolean) {
-    muted = next;
-    audio.muted = next;
+export function setVolume(next: number) {
+    volume = Math.max(0, Math.min(1, next));
+
+    if (volume > 0) {
+        previousVolume = volume;
+    }
+
+    muted = volume === 0;
+    updateAudioVolume();
+
     try {
-        localStorage.setItem(STORAGE_KEY, String(next));
+        localStorage.setItem(VOLUME_STORAGE_KEY, String(volume));
+        localStorage.setItem(STORAGE_KEY, String(muted));
     } catch {
         //
     }
+
     listeners.forEach((l) => l());
 }
 
+export function setMuted(next: boolean) {
+    setVolume(next ? 0 : previousVolume || VOLUME);
+}
+
 export function duckMusic(on: boolean) {
-    audio.volume = on ? VOLUME_DUCKED : VOLUME;
+    ducked = on;
+    updateAudioVolume();
 }
 
 function subscribe(listener: () => void) {
@@ -79,5 +111,12 @@ function subscribe(listener: () => void) {
 
 export function useMusic() {
     const isMuted = useSyncExternalStore(subscribe, () => muted);
-    return { muted: isMuted, toggleMute: () => setMuted(!muted) };
+    const currentVolume = useSyncExternalStore(subscribe, () => volume);
+
+    return {
+        muted: isMuted,
+        volume: currentVolume,
+        setVolume,
+        toggleMute: () => setMuted(!muted),
+    };
 }

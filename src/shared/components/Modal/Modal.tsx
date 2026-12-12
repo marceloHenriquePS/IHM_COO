@@ -14,10 +14,11 @@ interface ModalProps {
     pages?: ModalPage[];
     children?: ReactNode;
     icon?: ReactNode;
+    dismissible?: boolean;
 }
 
 export function Modal(props: ModalProps) {
-    const { open, title, onClose, icon } = props;
+    const { open, title, onClose, icon, dismissible = true } = props;
 
     const pages = props.pages ?? [
         { content: props.children }
@@ -41,7 +42,7 @@ export function Modal(props: ModalProps) {
             dialog.close();
         }
     }, [open]);
-    
+
     const nextPage = () => {
         setCurrentPage((current) =>
             Math.min(current + 1, totalPages - 1)
@@ -60,8 +61,11 @@ export function Modal(props: ModalProps) {
             className="modal"
             aria-labelledby={titleId}
             onClose={onClose}
+            onCancel={(e) => {
+                if (!dismissible) e.preventDefault();
+            }}
             onClick={(e) => {
-                if (e.target === e.currentTarget) {
+                if (dismissible && e.target === e.currentTarget) {
                     props.onClose();
                 }
             }}
@@ -79,14 +83,16 @@ export function Modal(props: ModalProps) {
                     </h2>
                 </div>
 
-                <button
-                    type="button"
-                    className="modal-close-icon"
-                    onClick={onClose}
-                    aria-label="Fechar modal"
-                >
-                    ×
-                </button>
+                {dismissible && (
+                    <button
+                        type="button"
+                        className="modal-close-icon"
+                        onClick={onClose}
+                        aria-label="Fechar modal"
+                    >
+                        ×
+                    </button>
+                )}
             </div>
 
             <div className="modal-box">

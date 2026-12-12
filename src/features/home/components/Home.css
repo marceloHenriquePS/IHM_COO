@@ -1,6 +1,9 @@
+:root {--header-height: 83px;}
+
 .home {
+    position: relative;
     width: 100%;
-    max-width: none;
+    height: calc(100dvh - var(--header-height));
     margin: 0;
     padding: 0;
     box-sizing: border-box;

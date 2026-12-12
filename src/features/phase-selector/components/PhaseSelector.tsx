@@ -9,7 +9,7 @@ import './PhaseSelector.css';
 export function PhaseSelector() {
     const navigate = useNavigate();
     const { moduleId } = useParams();
-    const { isModuleUnlocked, isPhaseUnlocked } = useProgress();
+    const { progress, isModuleUnlocked, isPhaseUnlocked } = useProgress();
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
     const moduleData = getModuleById(Number(moduleId));
@@ -18,7 +18,19 @@ export function PhaseSelector() {
         return <Navigate to="/home" replace />
     }
 
-    const selectedPhase = moduleData.phases.find((phase) => phase.id === selectedId) ?? moduleData.phases[0];
+    const defaultPhase =
+        moduleData.id === progress.moduleId
+            ? moduleData.phases.find(
+                (phase) => phase.id === progress.phaseId
+            )
+            : [...moduleData.phases]
+                .reverse()
+                .find((phase) => isPhaseUnlocked(moduleData.id, phase.id));
+
+    const selectedPhase =
+        moduleData.phases.find((phase) => phase.id === selectedId)
+        ?? defaultPhase
+        ?? moduleData.phases[0];
 
     return (
         <main className='phase-selector'>
@@ -44,7 +56,7 @@ export function PhaseSelector() {
                 type="button"
                 onClick={() => navigate(`/modules/${moduleData.id}/phases/${selectedPhase.id}`)}
             >
-            JOGAR
+                JOGAR
             </button>
         </main>
 

@@ -21,7 +21,7 @@ export function HomeLayout() {
         return false;
     });
 
-    const { muted, toggleMute } = useMusic();
+    const { muted, volume, setVolume, toggleMute } = useMusic();
     const { testMode, toggleTestMode } = useProgress();
 
     return (
@@ -30,6 +30,8 @@ export function HomeLayout() {
                 onHomeClick={() => navigate("/")}
                 onHelpClick={() => setHelpOpen(true)}
                 muted={muted}
+                volume={volume}
+                onVolumeChange={setVolume}
                 onToggleMute={toggleMute}
                 showTestMode
                 testMode={testMode}

@@ -47,8 +47,7 @@ export function CalculatePayment({
             showFeedback({ type: "error", text: content.messages.wrong });
             return;
         }
-
-        showFeedback({ type: "success", text: content.messages.success });
+        
         onComplete();
     }
 

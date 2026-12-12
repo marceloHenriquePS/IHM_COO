@@ -8,7 +8,7 @@ import { ResourceCenter } from "../../components/ResourceCenter/ResourceCenter";
 import { ResumeList } from "./components/ResumeList/ResumeList";
 import type { ResumeFieldDef } from "./components/ResumeList/ResumeCard";
 
-export function AnalyseObject({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function AnalyseObject({ step, locked, continueLabel, hideContinue, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
 
@@ -50,7 +50,6 @@ export function AnalyseObject({ step, locked, continueLabel, onComplete, onConti
             return;
         }
 
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -67,12 +66,14 @@ export function AnalyseObject({ step, locked, continueLabel, onComplete, onConti
                 />
             </ResourceCenter>
 
-            <button className="analyse-submit" type="button" onClick={handleSubmit}>
-                {content.submitIcon && !locked && (
-                    <img src={ICONS[content.submitIcon]} alt="" className="analyse-submit-icon" />
-                )}
-                {locked ? continueLabel : content.submitLabel}
-            </button>
+            {!(locked && hideContinue) && (
+                <button className="analyse-submit" type="button" onClick={handleSubmit}>
+                    {content.submitIcon && !locked && (
+                        <img src={ICONS[content.submitIcon]} alt="" className="analyse-submit-icon" />
+                    )}
+                    {locked ? continueLabel : content.submitLabel}
+                </button>
+            )}
         </div>
     );
 }

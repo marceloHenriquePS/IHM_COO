@@ -7,7 +7,7 @@ import { ResourceGroups } from "./components/ResourceGroups/ResourceGroups";
 import { useState } from "react";
 import type { StepScreenProps } from "../../stepType";
 
-export function BuildObject({ step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
+export function BuildObject({ step, locked, onComplete, onContinue, showFeedback, clearFeedback }: StepScreenProps) {
     const [values, setValues] = useState<Record<string, string | null>>({});
     const [wrongIds, setWrongIds] = useState<string[]>([]);
 
@@ -53,7 +53,6 @@ export function BuildObject({ step, locked, continueLabel, onComplete, onContinu
         }
 
         setWrongIds([]);
-        showFeedback({ type: "success", text: content.messages.success });
         onComplete();
     }
 
@@ -65,8 +64,8 @@ export function BuildObject({ step, locked, continueLabel, onComplete, onContinu
                 fields={fields}
                 values={values}
                 locked={locked}
-                submitLabel={locked ? continueLabel : content.submitLabel}
-                submitIcon={!locked && content.submitIcon ? ICONS[content.submitIcon] : undefined}
+                submitLabel={content.submitLabel}
+                submitIcon={content.submitIcon ? ICONS[content.submitIcon] : undefined}
                 onFieldChange={handleFieldChange}
                 onSubmit={handleSubmit}
                 wrongIds={wrongIds}

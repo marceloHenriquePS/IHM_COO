@@ -54,14 +54,8 @@ export function RepairVehicle({
         const remaining = content.tasks.filter((t) => t.needed && !next.includes(t.id)).length;
 
         if (remaining === 0) {
-            showFeedback({ type: "success", text: content.messages.success });
             onComplete();
-        } else {
-            showFeedback({
-                type: "success",
-                text: content.messages.progress.replace("{n}", String(remaining)),
-            });
-        }
+        } 
     }
 
     return (

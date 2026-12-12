@@ -7,7 +7,7 @@ import { ChipsBar } from "./components/ChipsBar/ChipsBar";
 import "./BuildSubclasses.css";
 
 export function BuildSubclasses({
-    step, locked, continueLabel, onComplete, onContinue, showFeedback, clearFeedback,
+    step, locked, continueLabel, hideContinue,  onComplete, onContinue, showFeedback, clearFeedback,
 }: StepScreenProps) {
     // id da classe filha -> labels dos atributos colocados
     const [placed, setPlaced] = useState<Record<string, string[]>>(() =>
@@ -85,7 +85,6 @@ export function BuildSubclasses({
         }
 
         setWrongKeys([]);
-        showFeedback({ type: "success", text: messages.success });
         onComplete();
     }
 
@@ -126,9 +125,11 @@ export function BuildSubclasses({
                 </div>
             </ResourceCenter>
 
-            <button type="button" className="subclass-submit" onClick={handleSubmit}>
-                {locked ? continueLabel : content.submitLabel}
-            </button>
+            {!(locked && hideContinue) && (
+                <button type="button" className="subclass-submit" onClick={locked ? onContinue : handleSubmit}>
+                    {locked ? continueLabel : content.submitLabel}
+                </button>
+            )}
         </div>
     );
 }

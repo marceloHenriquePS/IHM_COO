@@ -4,18 +4,23 @@ import logo from "@/shared/assets/logo-coo.png";
 import homeIcon from "@/shared/assets/house-icon.png";
 import soundOffIcon from "@/shared/assets/sound-off-icon.png";
 import soundOnIcon from "@/shared/assets/sound-on-icon.png";
+import { useState } from "react";
 
 interface HeaderProps {
     onHelpClick?: () => void;
     onHomeClick?: () => void;
     muted?: boolean;
+    volume?: number;
     onToggleMute?: () => void;
+    onVolumeChange?: (volume: number) => void;
     showTestMode?: boolean;
     testMode?: boolean;
     onToggleTestMode?: () => void;
 }
 
-export function Header({ onHelpClick, onHomeClick, muted, onToggleMute, showTestMode, testMode, onToggleTestMode }: HeaderProps) {
+export function Header({ onHelpClick, onHomeClick, muted, volume, onToggleMute, onVolumeChange, showTestMode, testMode, onToggleTestMode }: HeaderProps) {
+    const [showVolume, setShowVolume] = useState(false);
+
     return (
         <header className="app-header">
             <div className="header-brand">
@@ -42,22 +47,39 @@ export function Header({ onHelpClick, onHomeClick, muted, onToggleMute, showTest
                 )}
 
                 {onToggleMute && (
-                    <button
-                        className="header-action"
-                        type="button"
-                        onClick={onToggleMute}
-                        aria-pressed={muted}
-                        aria-label={muted ? "Ativar música" : "Silenciar música"}
-                    >
-                        <span className="header-action-icon">
-                            <img
-                                src={muted ? soundOffIcon : soundOnIcon}
-                                alt=""
-                                className="header-action-image"
-                            />
-                        </span>
-                        <span>{muted ? "Som off" : "Som"}</span>
-                    </button>
+                    <div className="header-sound">
+                        <button
+                            className="header-action"
+                            type="button"
+                            onClick={() => setShowVolume((prev) => !prev)}
+                            aria-expanded={showVolume}
+                            aria-label="Configurações de som"
+                        >
+                            <span className="header-action-icon">
+                                <img
+                                    src={muted ? soundOffIcon : soundOnIcon}
+                                    alt=""
+                                    className="header-action-image"
+                                />
+                            </span>
+                            <span>Som</span>
+                        </button>
+
+                        {showVolume && (
+                            <div className="header-volume">
+                                <label htmlFor="music-volume">Volume da música</label>
+                                <span>{Math.round((volume ?? 0.35) * 100)}%</span>
+                                <input
+                                    id="music-volume"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value={Math.round((volume ?? 0.35) * 100)}
+                                    onChange={(e) => onVolumeChange?.(Number(e.target.value) / 100)}
+                                />
+                            </div>
+                        )}
+                    </div>
                 )}
 
                 <button className="header-action" type="button" onClick={onHelpClick}>
